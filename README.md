@@ -10,7 +10,7 @@
 docker compose up -d
 ```
 
-部署完成后访问：http://localhost:8107
+部署完成后访问：http://localhost:22007
 
 ## 本地开发
 
@@ -30,7 +30,7 @@ npm run dev
 ```
 
 ### 4. 访问应用
-开发服务器启动后访问：http://localhost:3000
+开发服务器启动后访问：http://localhost:22007
 
 ## 主要功能
 
@@ -101,7 +101,7 @@ npm run dev
 
 | 服务 | 容器端口 | 主机端口 |
 |------|---------|---------|
-| 前端 | 80 | 8107 |
+| 前端 | 80 | 22007 |
 
 ### 常用命令
 
@@ -122,7 +122,7 @@ docker compose up -d --build
 ### 常见问题
 
 **Q: 应用无法访问？
-A: 请检查端口 8107 是否被其他进程占用，或在 `docker-compose.yml` 中修改端口映射。
+A: 请检查端口 22007 是否被其他进程占用，或在 `docker-compose.yml` 中修改端口映射。
 
 **Q: 数据会上传服务器吗？
 A: 不会。所有数据存储在浏览器本地（IndexedDB 和 localStorage），应用不与任何服务器通信。

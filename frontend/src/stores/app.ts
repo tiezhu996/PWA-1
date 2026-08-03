@@ -326,6 +326,7 @@ export const useAppStore = defineStore('app', () => {
       createdAt: new Date().toISOString()
     }
     await db.put('dailyRecords', newRecord)
+    dailyRecords.value.push(newRecord)
     return newRecord
   }
 
@@ -385,6 +386,15 @@ export const useAppStore = defineStore('app', () => {
     await db.put('medicationLogs', newLog)
     medicationLogs.value.push(newLog)
     return newLog
+  }
+
+  async function updateMedicationLog(log: MedicationLog): Promise<void> {
+    const db = await initDB()
+    await db.put('medicationLogs', log)
+    const index = medicationLogs.value.findIndex(l => l.id === log.id)
+    if (index !== -1) {
+      medicationLogs.value[index] = log
+    }
   }
 
   async function addMedicalReport(report: Omit<MedicalReport, 'id' | 'createdAt'>): Promise<MedicalReport> {
@@ -495,6 +505,7 @@ export const useAppStore = defineStore('app', () => {
     updateMedication,
     deleteMedication,
     addMedicationLog,
+    updateMedicationLog,
     addMedicalReport,
     deleteMedicalReport,
     addNotification,
