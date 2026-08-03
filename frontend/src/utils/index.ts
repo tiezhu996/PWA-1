@@ -1,4 +1,5 @@
 import dayjs from 'dayjs'
+import isBetween from 'dayjs/plugin/isBetween'
 import Papa from 'papaparse'
 import { saveAs } from 'file-saver'
 import type {
@@ -15,6 +16,8 @@ import type {
   HealthScore,
   MonthlySummary
 } from '@/types'
+
+dayjs.extend(isBetween)
 
 export function generateId(): string {
   return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
@@ -95,7 +98,7 @@ export function calculateHealthScore(dailyRecords: DailyRecord[], weightRecords:
     const latestWeight = sortedWeights[sortedWeights.length - 1].weight
     const previousWeight = sortedWeights[sortedWeights.length - 2].weight
     const change = Math.abs(latestWeight - previousWeight) / previousWeight
-    if (change > 0.05) weightScore = 50
+    if (change > 0.1) weightScore = 50
   }
 
   const overall = Math.round((avgMood + avgExerciseScore + dietScore + digestionScore + weightScore) / 5)
@@ -123,7 +126,7 @@ export function calculateMonthlySummary(
   const endOfMonth = startOfMonth.endOf('month')
 
   const monthDailyRecords = dailyRecords.filter(r => dayjs(r.date).isBetween(startOfMonth, endOfMonth, 'day', '[]'))
-  const monthWeightRecords = weightRecords.filter(r => dayjs(r.date).isBetween(startOfMonth, endOfMonth, 'day', '()'))
+  const monthWeightRecords = weightRecords.filter(r => dayjs(r.date).isBetween(startOfMonth, endOfMonth, 'day', '[]'))
   const monthMedicalRecords = medicalRecords.filter(r => dayjs(r.date).isBetween(startOfMonth, endOfMonth, 'day', '[]'))
   const monthVaccineRecords = vaccineRecords.filter(r => dayjs(r.date).isBetween(startOfMonth, endOfMonth, 'day', '[]'))
 

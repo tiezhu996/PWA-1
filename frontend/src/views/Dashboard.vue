@@ -334,7 +334,7 @@ function initHeatmapChart() {
   const today = dayjs()
   const data = []
 
-  for (let i = 30; i > 0; i--) {
+  for (let i = 29; i >= 0; i--) {
     const date = today.subtract(i, 'day')
     const record = appStore.currentPetDailyRecords.find(r => r.date === date.format('YYYY-MM-DD'))
     const exerciseMinutes = record?.exerciseMinutes || 0
