@@ -7,7 +7,7 @@ services:
       dockerfile: Dockerfile
     container_name: pet-health-management
     ports:
-      - "8107:80"
+      - "21007:80"
     restart: unless-stopped
     networks:
       - pet-health-network

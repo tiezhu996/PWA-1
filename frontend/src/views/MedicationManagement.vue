@@ -218,7 +218,7 @@ const todayMedications = computed(() => {
   activeMeds.forEach(med => {
     med.timeSlots.forEach(time => {
       const existingLog = appStore.medicationLogs.find(
-        l => l.medicationId === med.id && l.date === today
+        l => l.medicationId === med.id && l.date === today && l.time === time
       )
 
       logs.push({
@@ -289,19 +289,23 @@ function showCheckinDialog(med: Medication) {
 }
 
 async function checkin(item: any, status: 'taken' | 'skipped' | 'missed') {
+  const today = formatDate(new Date())
   const existingLog = appStore.medicationLogs.find(
     l => l.medicationId === item.medicationId &&
-         l.date === formatDate(new Date()) &&
+         l.date === today &&
          l.time === item.time
   )
 
   if (existingLog) {
-    existingLog.status = status
-    existingLog.note = ''
+    await appStore.updateMedicationLog({
+      ...existingLog,
+      status,
+      note: ''
+    })
   } else {
     await appStore.addMedicationLog({
       medicationId: item.medicationId,
-      date: formatDate(new Date()),
+      date: today,
       time: item.time,
       status
     })

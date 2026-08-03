@@ -81,7 +81,7 @@ export default defineConfig({
     }
   },
   server: {
-    port: 3000,
+    port: 21007,
     host: true
   },
   build: {
