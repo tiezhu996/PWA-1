@@ -387,8 +387,9 @@ const ageText = computed(() => {
 })
 
 const currentWeight = computed(() => {
-  if (appStore.currentPetWeightRecords.length > 0) {
-    return appStore.currentPetWeightRecords[appStore.currentPetWeightRecords.length - 1].weight
+  const records = [...appStore.currentPetWeightRecords].sort((a, b) => a.date.localeCompare(b.date))
+  if (records.length > 0) {
+    return records[records.length - 1].weight
   }
   return appStore.currentPet?.weight || 0
 })

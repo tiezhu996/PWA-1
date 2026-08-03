@@ -228,14 +228,17 @@ const temperatureForm = ref<Partial<TemperatureRecord>>({
   note: ''
 })
 
+const latestWeight = computed(() => {
+  const records = [...appStore.currentPetWeightRecords].sort((a, b) => a.date.localeCompare(b.date))
+  return records.length > 0 ? records[records.length - 1].weight : null
+})
+
 const statsCards = computed(() => [
   {
     key: 'weight',
     icon: 'Scale',
     label: '当前体重',
-    value: appStore.currentPetWeightRecords.length > 0
-      ? appStore.currentPetWeightRecords[appStore.currentPetWeightRecords.length - 1].weight + ' kg'
-      : '--',
+    value: latestWeight.value !== null ? latestWeight.value + ' kg' : '--',
     color: 'blue'
   },
   {
@@ -302,7 +305,9 @@ const upcomingItems = computed(() => {
     }
   })
 
-  return items.slice(0, 5)
+  return items
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .slice(0, 5)
 })
 
 function navigateTo(path: string) {
