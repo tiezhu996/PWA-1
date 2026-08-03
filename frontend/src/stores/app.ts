@@ -45,6 +45,12 @@ export const useAppStore = defineStore('app', () => {
     return weightRecords.value.filter(r => r.petId === currentPetId.value)
   })
 
+  const currentPetLatestWeight = computed(() => {
+    if (currentPetWeightRecords.value.length === 0) return null
+    const sorted = [...currentPetWeightRecords.value].sort((a, b) => a.date.localeCompare(b.date))
+    return sorted[sorted.length - 1]
+  })
+
   const currentPetTemperatureRecords = computed(() => {
     if (!currentPetId.value) return []
     return temperatureRecords.value.filter(r => r.petId === currentPetId.value)
@@ -161,12 +167,12 @@ export const useAppStore = defineStore('app', () => {
     pets.value = pets.value.filter(p => p.id !== petId)
 
     const tx = db.transaction(['weightRecords', 'temperatureRecords', 'vaccineRecords', 'dewormingRecords', 'medicalHistory', 'allergyRecords', 'dailyRecords', 'medications', 'medicalReports', 'notifications'], 'readwrite')
-    
+
     const allWeight = await tx.store.getAll()
     for (const r of allWeight.filter(x => x.petId === petId)) {
       await tx.store.delete(r.id)
     }
-    
+
     weightRecords.value = weightRecords.value.filter(r => r.petId !== petId)
     temperatureRecords.value = temperatureRecords.value.filter(r => r.petId !== petId)
     vaccineRecords.value = vaccineRecords.value.filter(r => r.petId !== petId)
@@ -326,6 +332,7 @@ export const useAppStore = defineStore('app', () => {
       createdAt: new Date().toISOString()
     }
     await db.put('dailyRecords', newRecord)
+    dailyRecords.value.push(newRecord)
     return newRecord
   }
 
@@ -385,6 +392,15 @@ export const useAppStore = defineStore('app', () => {
     await db.put('medicationLogs', newLog)
     medicationLogs.value.push(newLog)
     return newLog
+  }
+
+  async function updateMedicationLog(log: MedicationLog): Promise<void> {
+    const db = await initDB()
+    await db.put('medicationLogs', log)
+    const index = medicationLogs.value.findIndex(l => l.id === log.id)
+    if (index !== -1) {
+      medicationLogs.value[index] = log
+    }
   }
 
   async function addMedicalReport(report: Omit<MedicalReport, 'id' | 'createdAt'>): Promise<MedicalReport> {
@@ -460,6 +476,7 @@ export const useAppStore = defineStore('app', () => {
     loading,
     dbReady,
     currentPetWeightRecords,
+    currentPetLatestWeight,
     currentPetTemperatureRecords,
     currentPetVaccineRecords,
     currentPetDewormingRecords,
@@ -495,6 +512,7 @@ export const useAppStore = defineStore('app', () => {
     updateMedication,
     deleteMedication,
     addMedicationLog,
+    updateMedicationLog,
     addMedicalReport,
     deleteMedicalReport,
     addNotification,

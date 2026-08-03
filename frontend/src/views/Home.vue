@@ -233,8 +233,8 @@ const statsCards = computed(() => [
     key: 'weight',
     icon: 'Scale',
     label: '当前体重',
-    value: appStore.currentPetWeightRecords.length > 0
-      ? appStore.currentPetWeightRecords[appStore.currentPetWeightRecords.length - 1].weight + ' kg'
+    value: appStore.currentPetLatestWeight
+      ? appStore.currentPetLatestWeight.weight + ' kg'
       : '--',
     color: 'blue'
   },
@@ -302,7 +302,7 @@ const upcomingItems = computed(() => {
     }
   })
 
-  return items.slice(0, 5)
+  return items.sort((a, b) => a.date.localeCompare(b.date)).slice(0, 5)
 })
 
 function navigateTo(path: string) {

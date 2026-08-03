@@ -341,12 +341,13 @@ function initTrendChart() {
   const series = Array.from(allIndicators).map(name => {
     const data = dates.map(date => {
       const point = indicatorData[name]?.find(d => d.date === date)
-      return point?.value ?? 0
+      return point?.value ?? null
     })
     return {
       name,
       type: 'line',
       smooth: true,
+      connectNulls: false,
       data
     }
   })
