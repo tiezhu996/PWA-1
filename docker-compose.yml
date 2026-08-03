@@ -1,0 +1,17 @@
+name: pet-health-management
+
+services:
+  pet-health-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: pet-health-management
+    ports:
+      - "8107:80"
+    restart: unless-stopped
+    networks:
+      - pet-health-network
+
+networks:
+  pet-health-network:
+    driver: bridge
